@@ -1,0 +1,310 @@
+/* ========================================
+   service-private.css — 自費診療ページ専用スタイル
+   対象: service-private.html / service-private-ed.html / service-private-aga.html
+   ※ style.css のCSS変数を使用（新しい色は定義しない）
+   ※ services-common.css の後に読み込む
+   プレフィックス: svcpriv-
+   ======================================== */
+
+
+/* --------------------------------------------------
+   ブロック末尾のリンク（診療メニュー → 詳細ページ）
+-------------------------------------------------- */
+.svcpriv-block-link {
+  margin-top: 22px;
+}
+
+
+/* --------------------------------------------------
+   料金表（2列：項目／金額）
+   スマホでも横スクロールせずに読めるよう min-width は設けない
+-------------------------------------------------- */
+.svcpriv-fee-table {
+  width: 100%;
+  max-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--c-white);
+  border: 1px solid var(--c-border-em);
+  border-radius: var(--r);
+  overflow: hidden;
+  font-size: 0.88rem;
+  margin-top: clamp(24px, 4vw, 36px);
+}
+
+.svcpriv-fee-table thead th {
+  background: var(--c-em-dark);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.80rem;
+  letter-spacing: 0.06em;
+  padding: 12px 18px;
+  text-align: left;
+}
+
+.svcpriv-fee-table thead th:last-child {
+  text-align: right;
+}
+
+.svcpriv-fee-table tbody th,
+.svcpriv-fee-table tbody td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--c-border);
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.svcpriv-fee-table tbody tr:last-child th,
+.svcpriv-fee-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.svcpriv-fee-table tbody th {
+  font-weight: 400;
+  color: var(--c-text);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.svcpriv-fee-table tbody td {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--c-em-dark);
+}
+
+.svcpriv-fee-unit {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--c-text-muted);
+  margin-left: 2px;
+}
+
+.svcpriv-fee-notes {
+  max-width: 680px;
+}
+
+
+/* --------------------------------------------------
+   薬剤説明ブロック
+-------------------------------------------------- */
+.svcpriv-drug {
+  background: var(--c-white);
+  border: 1px solid var(--c-border-em);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(22px, 4vw, 32px) clamp(20px, 4vw, 32px);
+}
+
+.svcpage-detail--white .svcpriv-drug,
+.svcpage-intro .svcpriv-drug {
+  background: var(--c-ivory);
+  box-shadow: none;
+}
+
+.svcpriv-drug + .svcpriv-drug {
+  margin-top: 20px;
+}
+
+.svcpriv-drug + .svcpage-block-body {
+  margin-top: 22px;
+}
+
+
+/* --------------------------------------------------
+   警告ボックス（禁忌・服用中の注意）
+   枠線とごく淡い背景で表現（彩度の高い塗りつぶしは使わない）
+-------------------------------------------------- */
+.svcpriv-alert {
+  margin-top: clamp(28px, 4vw, 40px);
+  padding: clamp(22px, 4vw, 32px) clamp(20px, 4vw, 32px);
+  background: var(--c-ivory);
+  background: color-mix(in srgb, var(--c-gold) 5%, var(--c-white));
+  border: 1px solid var(--c-gold);
+  border-left-width: 4px;
+  border-radius: var(--r);
+}
+
+.svcpriv-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ja);
+  font-size: clamp(0.98rem, 2.4vw, 1.08rem);
+  font-weight: 500;
+  color: var(--c-text);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.svcpriv-alert-title::before {
+  content: "!";
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--c-gold);
+  border-radius: 50%;
+  font-family: var(--font-en);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--c-gold);
+  line-height: 1;
+}
+
+.svcpriv-alert-title + * {
+  margin-top: 14px;
+}
+
+.svcpriv-alert * + .svcpriv-alert-title {
+  margin-top: clamp(28px, 4vw, 36px);
+  padding-top: clamp(22px, 3vw, 28px);
+  border-top: 1px solid var(--c-border);
+}
+
+.svcpriv-alert p {
+  font-size: 0.88rem;
+  color: var(--c-text);
+  line-height: 1.95;
+}
+
+.svcpriv-alert p + p {
+  margin-top: 10px;
+}
+
+.svcpriv-alert .svcpage-block-list li {
+  color: var(--c-text);
+}
+
+.svcpriv-alert .svcpage-block-list li::before {
+  background: var(--c-gold);
+}
+
+.svcpriv-alert strong {
+  font-weight: 600;
+}
+
+/* 緊急症状用（より強い視認性） */
+.svcpriv-alert--emergency {
+  background: var(--c-ivory);
+  background: color-mix(in srgb, var(--c-gold) 10%, var(--c-white));
+  border-width: 2px;
+  border-left-width: 6px;
+}
+
+.svcpriv-alert--emergency .svcpriv-alert-title {
+  font-weight: 600;
+}
+
+.svcpriv-alert--emergency .svcpriv-alert-title::before {
+  background: var(--c-gold);
+  color: #fff;
+}
+
+
+/* --------------------------------------------------
+   受診・診察の流れ（番号付きリスト）
+-------------------------------------------------- */
+.svcpriv-flow {
+  list-style: none;
+  padding: 0;
+  margin: clamp(24px, 4vw, 36px) 0 0;
+  max-width: 680px;
+  counter-reset: svcpriv-flow;
+}
+
+.svcpriv-flow li {
+  counter-increment: svcpriv-flow;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-left: 58px;
+  font-size: 0.92rem;
+  color: var(--c-text);
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+}
+
+.svcpriv-flow li + li {
+  margin-top: 22px;
+}
+
+.svcpriv-flow li::before {
+  content: counter(svcpriv-flow);
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--c-em-light);
+  border: 1px solid var(--c-em);
+  font-family: var(--font-en);
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: var(--c-em-dark);
+}
+
+/* ステップ間のコネクター線 */
+.svcpriv-flow li + li::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: calc(50% + 20px);
+  width: 1px;
+  height: 22px;
+  background: var(--c-border-em);
+}
+
+.svcpriv-flow li:last-child::before {
+  background: var(--c-em-dark);
+  border-color: var(--c-em-dark);
+  color: #fff;
+}
+
+
+/* --------------------------------------------------
+   戻るセクション（リンク2つ並び）
+-------------------------------------------------- */
+.svcpriv-back-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 40px;
+}
+
+
+/* --------------------------------------------------
+   スマホ対応 (max-width: 640px)
+-------------------------------------------------- */
+@media (max-width: 640px) {
+  .svcpriv-fee-table {
+    font-size: 0.82rem;
+  }
+
+  .svcpriv-fee-table thead th,
+  .svcpriv-fee-table tbody th,
+  .svcpriv-fee-table tbody td {
+    padding: 13px 12px;
+  }
+
+  .svcpriv-fee-unit {
+    display: block;
+    margin-left: 0;
+  }
+
+  .svcpriv-alert {
+    padding: 20px 18px;
+  }
+
+  .svcpriv-flow li {
+    font-size: 0.88rem;
+  }
+}
