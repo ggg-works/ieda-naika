@@ -218,10 +218,8 @@
 .svcpriv-flow li {
   counter-increment: svcpriv-flow;
   position: relative;
-  display: flex;
-  align-items: center;
   min-height: 40px;
-  padding-left: 58px;
+  padding: 7px 0 0 58px;
   font-size: 0.92rem;
   color: var(--c-text);
   line-height: 1.75;
@@ -236,8 +234,7 @@
   content: counter(svcpriv-flow);
   position: absolute;
   left: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
   width: 40px;
   height: 40px;
   display: flex;
@@ -252,14 +249,14 @@
   color: var(--c-em-dark);
 }
 
-/* ステップ間のコネクター線 */
-.svcpriv-flow li + li::after {
+/* ステップ間のコネクター線（複数行の項目でも次の番号まで届くよう、円の下端から次の項目まで引く） */
+.svcpriv-flow li:not(:last-child)::after {
   content: "";
   position: absolute;
   left: 20px;
-  bottom: calc(50% + 20px);
+  top: 40px;
+  bottom: -22px;
   width: 1px;
-  height: 22px;
   background: var(--c-border-em);
 }
 
