@@ -1,0 +1,227 @@
+/* ========================================
+   greeting.css — 前院長からのご挨拶ページ専用スタイル
+   デザイン：A「陽だまりの便箋」
+   ※ このページに限り、専用の暖色系カラーを定義（院長承認済みの例外）
+   ※ style.css のCSS変数・レイアウトを継承して使用
+   ======================================== */
+
+.greet-page {
+  /* 陽だまりの便箋 カラー */
+  --g-bg:          #FBF7F0;   /* 生成り（ページ背景） */
+  --g-bg-deep:     #F5EDE1;   /* 少し深い生成り（見出し帯） */
+  --g-paper:       #FFFDF9;   /* 便箋 */
+  --g-accent:      #C98B6B;   /* 柔らかなテラコッタ */
+  --g-accent-soft: #EBD3C2;   /* 淡いテラコッタ */
+  --g-text:        #4A3C33;   /* 温かい焦げ茶（本文） */
+  --g-muted:       #7A6A5E;   /* 焦げ茶のサブテキスト */
+  --g-line:        #EFE5D8;   /* 便箋の罫線 */
+
+  --font-mincho: 'Zen Old Mincho', serif;
+
+  background: var(--g-bg);
+  color: var(--g-text);
+}
+
+/* --------------------------------------------------
+   ページ見出し（陽だまりのグラデーション）
+-------------------------------------------------- */
+.greet-hero {
+  background:
+    radial-gradient(circle at 88% 0%, rgba(255, 228, 196, 0.65), transparent 55%),
+    var(--g-bg-deep);
+  border-bottom: 1px solid var(--g-accent-soft);
+  padding: clamp(48px, 8vw, 80px) 0;
+}
+
+.greet-hero .section-label {
+  color: var(--g-accent);
+}
+
+.greet-title {
+  font-family: var(--font-mincho);
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  font-weight: 500;
+  color: var(--g-text);
+  letter-spacing: 0.12em;
+  margin-top: 10px;
+}
+
+/* --------------------------------------------------
+   ご挨拶（便箋）
+-------------------------------------------------- */
+.greet-letter-section {
+  background: transparent;
+}
+
+.greet-letter {
+  max-width: 760px;
+  margin-inline: auto;
+  background: var(--g-paper);
+  border: 1px solid var(--g-accent-soft);
+  border-radius: var(--r);
+  box-shadow: 0 8px 32px rgba(122, 92, 60, 0.08);
+  padding: clamp(32px, 6vw, 64px) clamp(22px, 6vw, 64px);
+  position: relative;
+}
+
+/* 便箋上部の小さな飾り（陽だまりの光） */
+.greet-ornament {
+  display: block;
+  width: 44px;
+  height: 22px;
+  margin: 0 auto clamp(20px, 4vw, 32px);
+  color: var(--g-accent);
+}
+
+/* 本文：薄い罫線入り（行の高さと罫線の間隔をそろえる） */
+.greet-letter-body {
+  font-size: 1rem;
+  line-height: 2.2;
+  color: var(--g-text);
+  background-image: linear-gradient(transparent calc(100% - 1px), var(--g-line) calc(100% - 1px));
+  background-size: 100% 2.2em;
+}
+
+.greet-letter-body p {
+  text-indent: 1em;
+}
+
+.greet-letter-body p + p {
+  margin-top: 2.2em;   /* 1行分あける（罫線とずれないように） */
+}
+
+.greet-signature {
+  margin-top: 2.2em;
+  text-align: right;
+  text-indent: 0;
+  font-family: var(--font-mincho);
+  font-size: 1.08rem;
+  letter-spacing: 0.12em;
+  color: var(--g-text);
+}
+
+/* --------------------------------------------------
+   家田内科からのご案内
+-------------------------------------------------- */
+.greet-info-section {
+  background: transparent;
+  padding-top: 0;
+}
+
+.greet-info {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.greet-info-head {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vw, 36px);
+}
+
+.greet-info-title {
+  font-family: var(--font-mincho);
+  font-size: clamp(1.25rem, 3.6vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  color: var(--g-text);
+}
+
+.greet-info-rule {
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: 14px auto 0;
+  background: var(--g-accent);
+}
+
+.greet-info-lead {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--g-text);
+  margin-bottom: 16px;
+}
+
+.greet-schedule {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--g-paper);
+  border: 1px solid var(--g-accent-soft);
+  border-radius: var(--r);
+  overflow: hidden;
+  font-size: 0.95rem;
+}
+
+.greet-schedule th,
+.greet-schedule td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--g-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.greet-schedule tr:last-child th,
+.greet-schedule tr:last-child td {
+  border-bottom: none;
+}
+
+.greet-schedule th {
+  width: 44%;
+  font-weight: 500;
+  color: var(--g-muted);
+  background: var(--g-bg);
+  white-space: nowrap;
+}
+
+.greet-schedule td {
+  color: var(--g-text);
+  letter-spacing: 0.08em;
+}
+
+.greet-note {
+  margin-top: 24px;
+  padding: 18px 22px;
+  background: var(--g-paper);
+  border-left: 3px solid var(--g-accent);
+  border-radius: 0 var(--r) var(--r) 0;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--g-text);
+}
+
+/* --------------------------------------------------
+   戻るリンク
+-------------------------------------------------- */
+.greet-back-section {
+  background: transparent;
+  padding-top: 0;
+}
+
+.greet-back {
+  display: flex;
+  justify-content: center;
+  gap: clamp(32px, 8vw, 64px);
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------
+   スマホ対応
+-------------------------------------------------- */
+@media (max-width: 640px) {
+  .greet-letter-body {
+    font-size: 0.95rem;
+  }
+
+  .greet-schedule {
+    font-size: 0.9rem;
+  }
+
+  .greet-schedule th,
+  .greet-schedule td {
+    padding: 12px 14px;
+  }
+
+  .greet-note {
+    padding: 16px 18px;
+    font-size: 0.88rem;
+  }
+}
