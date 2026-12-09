@@ -1024,6 +1024,9 @@ address { font-style:normal; }
   overflow: hidden;
 }
 
+/* 重要なお知らせ（固定枠）と通常のお知らせ一覧の間隔 */
+.news-list + .news-list { margin-top: 24px; }
+
 .news-item {
   display: grid;
   grid-template-columns: 92px 78px 1fr;
