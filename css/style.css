@@ -1027,6 +1027,26 @@ address { font-style:normal; }
 /* 重要なお知らせ（固定枠）と通常のお知らせ一覧の間隔 */
 .news-list + .news-list { margin-top: 24px; }
 
+/* 重要なお知らせ（固定枠）：見出し・枠・背景 */
+.news-important-label {
+  max-width: 700px;
+  margin: 0 auto 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--c-em-dark);
+}
+
+.news-list--important {
+  background: var(--c-em-light);
+  border-color: var(--c-em);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .news-list--important .news-item:hover,
+  .news-list--important .news-summary:hover { background-color: var(--c-em-mid); }
+}
+
 .news-item {
   display: grid;
   grid-template-columns: 92px 78px 1fr;
@@ -1070,6 +1090,7 @@ address { font-style:normal; }
 .badge--service { background-color: #fff; color: #4AC9C9; border: 1px solid #4AC9C9; }  /* 診療：アウトライン */
 .badge--vaccine { background-color: #fff; color: #C3A75D; border: 1px solid #C3A75D; }  /* 予防接種：アウトライン */
 .badge--info    { background-color: #fff; color: #8EA7A7; border: 1px solid #8EA7A7; }  /* お知らせ：アウトライン */
+.badge--important { background-color: var(--c-em-dark); color: #fff; }  /* 重要：濃いエメラルド+白文字（固定枠専用） */
 
 .news-title {
   font-size: 0.88rem;
