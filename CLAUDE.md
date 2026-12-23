@@ -190,6 +190,7 @@
 - `canonical` / `og:url` は `https://www.ieda-naika.jp/<ファイル名>` を設定する
 - `og:image` は `https://www.ieda-naika.jp/images/ogp.jpg` で固定
 - `css/style.css` と `css/services-common.css` は変更しない。ページ固有のスタイルが必要な場合は専用CSSファイルを作る
+  - ただし、トップページ（`index.html`）の部品（診療内容カードなど）のスタイルは、既存のルールのそばに `css/style.css` へ追記してよい。既存のルールは書き換えず、修飾クラス（例：`service-card--private`）を足して対応する
 - CSS変数（`--c-em` 等）以外の色を新たに定義しない
 - 指示のないページのファイルは編集しない
 
