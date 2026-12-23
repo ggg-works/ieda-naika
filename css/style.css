@@ -1268,6 +1268,10 @@ address { font-style:normal; }
   }
 }
 
+/* 自費診療カード：保険診療カードと少しだけ区別する */
+.service-card--private { background-color: var(--c-white); }
+.service-card--private .service-icon { background-color: var(--c-white); border: 1px solid var(--c-border); }
+
 .services-note {
   text-align: center;
   font-size: 0.78rem;
