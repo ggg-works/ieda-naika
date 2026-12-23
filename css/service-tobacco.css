@@ -113,21 +113,11 @@
 }
 
 /* ---------- スマホ・タブレット：縦向き ----------
-   2週間の間隔＝96px、4週間の間隔＝192px */
+   間隔はすべて同じ（週数は表記で示す） */
 @media (max-width: 900px) {
   .tobacco-timeline-step {
     position: relative;
     padding-left: 32px;
-    min-height: 96px;
-  }
-
-  .tobacco-timeline-step--w4,
-  .tobacco-timeline-step--w8 {
-    min-height: 192px;
-  }
-
-  .tobacco-timeline-step--w12 {
-    min-height: 0;
   }
 
   /* 次の点までの線 */
@@ -153,6 +143,10 @@
 
   .tobacco-timeline-body {
     margin-top: 4px;
+    padding-bottom: 40px;
+  }
+
+  .tobacco-timeline-step:last-child .tobacco-timeline-body {
     padding-bottom: 16px;
   }
 }
